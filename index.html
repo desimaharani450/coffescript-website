@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="#">
+    <title>Web Coffee Script</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: rgb(255, 222, 191);
+            color: rgb(19, 10, 9);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        header {
+            background-color: #4b2c20;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+        }
+
+        section {
+            scroll-margin-top: 70px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left:20px;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .y {
+            display: flex;
+            list-style: none;
+        }
+
+        header h1 {
+            font-size: 30px;
+            color: rgb(224, 167, 114);
+            margin-left: 10px;
+        }
+
+        nav a:hover {
+            color: #885e4e;
+        }
+
+        nav a {
+            text-decoration: none;
+            margin: 0 15px;
+        }
+
+        .opening {
+            background: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93') center/cover;
+            color: rgb(255, 255, 255);
+            text-align: center;
+            padding: 180px 20px;
+            height: 700px;
+        }
+                
+        .opening h2  {
+            margin-top: 100px;
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .opening p {
+            font-size: 20px;
+        }
+
+        .opening img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        #menu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 5px
+        }
+
+        .kopi:hover{
+            transform: translateY(-6px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .kopi {
+            border-radius: 15px;
+            width: 20%;
+            margin: 4%;
+            overflow: hidden;
+            padding: 20px;
+            box-shadow: 3px 3px 10px black;
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out
+        }
+
+        .kopi img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .kopi button {
+            background-color: #4b2c20;
+            color: aliceblue;
+            padding: 10px 20px;
+            border-radius: 20px;
+            margin-top: 10px;
+            border: 1px #4b2c20;
+        }
+
+        .kopi button:hover {
+            background-color: #866254;
+        }
+
+        #detail {
+            scroll-margin-top: 110px;
+        }
+
+        .tbl h2 {
+            margin-left: 550px;
+            text-align: center;
+            margin-bottom: 80px;
+            margin-top: 50px;
+            color: rgb(224, 167, 114);
+            background-color: #3d200c;
+            border-radius: 25px;
+            box-shadow: 5px 5px 10px #3d200c;
+            width: 250px;
+            height: 40px;
+        }
+
+        table {
+            width: 80%;
+            margin: 20px auto 40px auto;
+            border-collapse: collapse;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background-color: white;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #4b2c20;
+            color: white;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f7f0e9;
+        }
+
+        tbody tr:hover {
+            background-color: #e0d0c1; 
+        }
+
+        #tentang {
+            font-size: 15px;
+            color: #4b2c20;
+            margin-top: 40px;
+            margin-bottom: 80px;
+            scroll-margin-top: 120px;
+        }
+
+        #tentang h1 {
+            margin-left: 90px;
+            margin-top: 20px;
+            font-size: 30px;
+            width: 300px;
+            height: 50px;
+            padding-top: 5px;
+            padding-left: 30px;
+            color: rgb(224, 167, 114);
+            background-color: #3d200c;
+            border-radius: 25px;
+            box-shadow: 5px 5px 10px #3d200c;
+        }
+
+        #tentang p {
+            margin-top: 50px;
+            font-size: 15px;
+            margin-left: 110px;
+            display: grid;
+            grid-template-columns: 1fr 250px;
+            gap: 10px;
+        }
+
+        .gambar img {
+            width:500px;
+            height:400px;
+            object-fit:cover;
+            border-radius: 5px;
+            margin-right: 30px;
+            box-shadow: 5px 5px 10px black;
+        }
+
+        .aboutimg {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 100px;
+        }
+
+        #kontakpesan, #kontak {
+            scroll-margin-top: 130px;
+        }
+
+        #kontak p {
+            margin-top: 10px;
+            font-size: 15px;
+            margin-bottom: 10px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        #sosmed {
+            color: #4b2c20;
+            font-weight: bold;
+            font-size: 15px;
+            text-decoration: solid;
+            margin-right: 10px;
+        }
+
+        .testi{
+            display: flex;
+            margin-left: 90px;
+        }
+
+        #pesan { 
+            background:#4b2c20;
+            padding:15px; 
+            border-radius:12px; 
+            box-shadow: 0 8px 20px rgba(12,12,12,0.05); 
+            display:flex; 
+            flex-direction:column; 
+            width: 400px;
+            margin-bottom: 30px;
+            margin-left: 170px;
+        }
+
+        #pesan label { 
+            margin-bottom: 10px;
+            font-weight:bold; 
+            font-size:14px; 
+            color: #e6e6e6;
+        }
+
+        #pesan input, #pesan textarea {
+            padding:10px 12px;
+            border-radius:8px; 
+            background-color: rgb(255, 222, 191);
+            border:1px solid hsl(44, 23%, 37%); 
+            font-size:15px;
+            
+        }
+
+        #pesan button {
+            margin-top: 40px;
+            margin-bottom: 40px;
+            width: 130px;
+            height: 35px;
+            background-color: rgb(255, 222, 191);
+            border-radius: 5px ;
+            border: 1px rgb(255, 222, 191);
+            color: #3d200c ;
+            font-weight: bold;
+            margin-left: 120px;
+        }
+
+        #pesan button:hover {
+            background-color: #866254;
+        }
+
+        footer {
+            background-color:#3d200c ;
+            text-align: center;
+            color: aliceblue;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>𝓓. Coffee Script ☕</h1>
+        <div class="container">
+            <nav class="y">
+                <a href="#">Home</a>
+                <a href="#menu">Menu</a>
+                <a href="#detail">Detail</a>
+                <a href="#tentang">Tentang</a>
+                <a href="#kontak">Kontak</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="opening">
+        <h2>Welcome to Coffee Script</h2>
+        <p>Rasa yang Menenangkan, Cerita yang Menghangatkan.</p>
+    </section>
+
+    <section id="menu">
+        <div class="kopi">
+            <img src="https://fibercreme.com/wp-content/uploads/2024/10/Header.jpg">
+            <h3>Espresso</h3>
+            <p>Rp35.000</p>
+            <button onclick="
+            document.getElementById('kontakpesan').style.display = 'block';
+            document.getElementById('pesanan').value = 'Espresso';
+            document.getElementById('harga').value = 'Rp 35.000';
+            alert('Silahkan isi data pemesanan Anda.');
+            document.getElementById('kontakpesan').scrollIntoView({ behavior: 'smooth'});
+            ">Beli Sekarang</button>
+        </div>
+        <div class="kopi">
+            <img src="https://i.pinimg.com/736x/1e/95/83/1e958352eaf583e4889bd0e3fd6f9eb4.jpg">
+            <h3>Café au Lait</h3>
+            <p>Rp40.000</p> 
+            <button onclick="
+            document.getElementById('kontakpesan').style.display = 'block';
+            document.getElementById('pesanan').value = 'Café au Lait';
+            document.getElementById('harga').value = 'Rp 40.000';
+            alert('Silahkan isi data pemesanan Anda.');
+            document.getElementById('kontakpesan').scrollIntoView({ behavior: 'smooth'});
+            ">Beli Sekarang</button>
+        </div>
+        <div class="kopi" >
+            <img src="https://i.pinimg.com/736x/eb/fa/73/ebfa73187f0aa58158d36d28b86a6532.jpg">
+            <h3>Americano</h3>
+            <p>Rp35.000</p>
+            <button onclick="
+            document.getElementById('kontakpesan').style.display = 'block';
+            document.getElementById('pesanan').value = 'Americano';
+            document.getElementById('harga').value = 'Rp 35.000';
+            alert('Silahkan isi data pemesanan Anda.');
+            document.getElementById('kontakpesan').scrollIntoView({ behavior: 'smooth'});
+            ">Beli Sekarang</button>
+        </div>
+        <div class="kopi" >
+            <img src="https://i.pinimg.com/1200x/7f/7c/0a/7f7c0a441577459d9a0a01ee28b59cc5.jpg">
+            <h3>Macchiato</h3>
+            <p>Rp45.000</p>
+            <button onclick="
+            document.getElementById('kontakpesan').style.display = 'block';
+            document.getElementById('pesanan').value = 'Macchiato';
+            document.getElementById('harga').value = 'Rp 45.000';
+            alert('Silahkan isi data pemesanan Anda.');
+            document.getElementById('kontakpesan').scrollIntoView({ behavior: 'smooth'});
+            ">Beli Sekarang</button>
+        </div>
+        <div class="kopi" >
+            <img src="https://i.pinimg.com/1200x/b9/64/00/b96400e6ed79a56d7514d6f53ed215f3.jpg">
+            <h3>Affogato</h3>
+            <p>Rp40.000</p>
+            <button onclick="
+            document.getElementById('kontakpesan').style.display = 'block';
+            document.getElementById('pesanan').value = 'Affogato';
+            document.getElementById('harga').value = 'Rp 40.000';
+            alert('Silahkan isi data pemesanan Anda.');
+            document.getElementById('kontakpesan').scrollIntoView({ behavior: 'smooth'});
+            ">Beli Sekarang</button>
+        </div>
+        <div class="kopi" >
+            <img src="https://i.pinimg.com/1200x/7c/24/ae/7c24ae1b698f6035e08ad8b90540162d.jpg">
+            <h3>Flat White</h3>
+            <p>Rp45.000</p>
+            <button onclick="
+            document.getElementById('kontakpesan').style.display = 'block';
+            document.getElementById('pesanan').value = 'Flat White';
+            document.getElementById('harga').value = 'Rp 45.000';
+            alert('Silahkan isi data pemesanan Anda.');
+            document.getElementById('kontakpesan').scrollIntoView({ behavior: 'smooth'});
+            ">Beli Sekarang</button>
+        </div>
+    </section>
+    <section>
+        <div id="detail">
+            <div class="tbl">
+                <h2>— Detail Kopi</h2>
+            </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Nama Kopi</th>
+                    <th>Deskripsi Singkat</th>
+                    <th>Harga</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1.</td>
+                    <td>Espresso</td>
+                    <td>Sari pati kopi murni dengan crema tebal.</td>
+                    <td>Rp35.000</td>
+                </tr>
+                <tr>
+                    <td>2.</td>
+                    <td>Café au Lait</td>
+                    <td>Kopi dengan susu hangat, klasik ala Prancis.</td>
+                    <td>Rp40.000</td>
+                </tr>
+                <tr>
+                    <td>3.</td>
+                    <td>Americano</td>
+                    <td>Espresso yang diencerkan dengan air panas.</td>
+                    <td>Rp35.000</td>
+                </tr>
+                <tr>
+                    <td>4.</td>
+                    <td>Macchiato</td>
+                    <td>Espresso dengan sedikit busa susu di atasnya.</td>
+                    <td>Rp45.000</td>
+                </tr>
+                <tr>
+                    <td>5.</td>
+                    <td>Affogato</td>
+                    <td>Satu scoop es krim vanila disiram espresso panas.</td>
+                    <td>Rp40.000</td>
+                </tr>
+                <tr>
+                    <td>6.</td>
+                    <td>Flat White</td>
+                    <td>Espresso dengan susu steamed yang lembut dan tipis.</td>
+                    <td>Rp45.000</td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+    </section>
+    <section>
+        <div class="aboutimg">
+        <div id="tentang">
+            <h1>Script Coffee —</h1>
+            <p>Tempat dimana setiap tegukan menghadirkan ketenangan dan cita rasa yang unik.<br><br>
+               Kami percaya bahwa secangkir kopi bukan hanya minuman tapi momen untuk berhenti sejenak, menikmati aroma, dan menemukan keseimbangan di tengah kesibukan hari.<br>
+               Di setiap racikan kami, terdapat perpaduan biji kopi pilihan dari berbagai daerah Indonesia, diseduh dengan penuh perhatian untuk menghasilkan rasa yang khas dan menenangkan.<br>
+               Suasana hangat dan tenang menjadi ciri khas kami, menciptakan tempat yang nyaman bagi siapa pun yang ingin menikmati kopi dengan cerita di baliknya.
+               Mari duduk sejenak, hirup aromanya, dan temukan ketenangan dalam setiap cangkir.<br><br></p>
+            <div class="">
+            <p><b>Script Coffee — Rasa yang Menenangkan, Cerita yang Menghangatkan.</b></p>
+            </div>
+        </div>
+        <div class="gambar">
+            <img src="https://www.nescafe.com/id/sites/default/files/2023-09/Proses%20Pengolahan%20Biji%20Kopi%20Sebelum%20Horizontal%20Reference%20Image.jpg">
+        </div>
+        </div>
+    </section>
+    <section id="kontakpesan">
+        <div class="testi">
+            <div id="kontak">
+            <h1>Hubungi Kontak Kami</h1>
+            <p>Kami siap melayani pesanan Anda. Hubungi kami melalui WhatsApp atau isi Formulir disamping.</p>
+            <p><b>Alamat:</b> Jl. Pegangsaan Timur No.56, Jakarta Pusat.</p>
+            <p><b>WhatsApp:</b> 0823-7304-7767</p>
+            <a href="#" id="sosmed">Intagram</a>
+            <a href="#" id="sosmed">Tiktok</a>
+            <a href="#" id="sosmed">Facebook</a>
+        </div>
+        <form id="pesan">
+            <label for="nama">Nama Pemesan</label>
+            <input id="nama" name="nama" placeholder="Nama Anda.."><br>
+
+            <label>Kopi yang dipesan</label>
+            <input type="text" id="pesanan" readonly>
+
+            <label>Harga Kopi</label>
+            <input type="text" id="harga" readonly>
+
+            <label>Jumlah</label>
+            <input type="number" name="jumlah" min="1" placeholder="--">
+
+            <label>Total Pembayaran</label>
+            <input type="text" id="total" readonly>
+
+            <label for="note">Alamat Penerima</label>
+            <textarea id="note" name="note" rows="3" placeholder="Alamat penerima.."></textarea>
+
+            <button type="submit" onclick="alert ('Pesanan segera dibuat. TerimaKasih atas pesanan Anda!')">Pesan Sekarang</button>
+        </form>
+        </div>
+    </section>
+    <footer>
+        <p>© 2025 𝓓. Coffee Script - All Rights Reserved.</p>
+    </footer>
+    <script>
+        document.querySelector('input[name="jumlah"]').addEventListener('input', function(){
+            let jumlah = parseInt(this.value);
+            let harga =document.getElementById('harga').value.replace('Rp', '').replace('.','').trim();
+
+            if(jumlah > 0){
+                let total = jumlah * parseInt(harga);
+                document.getElementById('total').value = "Rp " + total.toLocaleString('id-ID');
+            } else {
+                document.getElementById('total').value = "";
+            }
+        });
+    </script>
+</body>
+</html>
